@@ -1,0 +1,265 @@
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6rem;
+    max-width: 1400px;
+    width: 100%;
+    padding: 0 3rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Alternating Layout */
+.section.reverse .container {
+    flex-direction: row-reverse;
+}
+
+.textSide {
+    flex: 1;
+    max-width: 550px;
+}
+
+.imageSide {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Modern Typography */
+.projectNumber {
+    font-family: var(--font-tech);
+    background: linear-gradient(to right, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.title {
+    font-size: 3.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.1;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+}
+
+.description {
+    color: #94a3b8;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+}
+
+.techTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+    border-radius: 100px;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.05),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tag:hover {
+    background: rgba(129, 140, 248, 0.08);
+    border-color: rgba(129, 140, 248, 0.4);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow:
+        0 4px 12px rgba(129, 140, 248, 0.2),
+        0 8px 24px rgba(129, 140, 248, 0.15),
+        0 0 0 1px rgba(129, 140, 248, 0.2);
+}
+
+/* Modern Image Container with Soft Shadows - 2026 Trend */
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 16/10;
+    border-radius: 40px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+    /* Premium soft shadows - inspired by Apple & Linear */
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.06),
+        0 4px 8px rgba(0, 0, 0, 0.08),
+        0 8px 16px rgba(0, 0, 0, 0.1),
+        0 16px 32px rgba(0, 0, 0, 0.12),
+        0 32px 64px rgba(0, 0, 0, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(20px);
+}
+
+.imageWrapper:hover {
+    transform: translateY(-12px) scale(1.01);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.08),
+        0 8px 16px rgba(0, 0, 0, 0.1),
+        0 16px 32px rgba(0, 0, 0, 0.12),
+        0 32px 64px rgba(0, 0, 0, 0.14),
+        0 64px 128px rgba(0, 0, 0, 0.16),
+        0 0 0 1px rgba(129, 140, 248, 0.15),
+        0 0 100px rgba(129, 140, 248, 0.2),
+        0 0 150px rgba(192, 132, 252, 0.15);
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.imageWrapper:hover .image {
+    transform: scale(1.05);
+}
+
+.imageOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            rgba(56, 189, 248, 0.05) 0%,
+            transparent 50%,
+            rgba(192, 132, 252, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.imageWrapper:hover .imageOverlay {
+    opacity: 1;
+}
+
+/* Subtle accent line */
+.decorativeLine {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(129, 140, 248, 0.2),
+            transparent);
+    width: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0.3;
+}
+
+/* CTA Button - Modern Premium Style */
+/* CTA Button - Modern Premium Style */
+.ctaWrapper {
+    margin-top: 2rem;
+}
+
+.ctaButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.ctaButton:hover {
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.2), rgba(192, 132, 252, 0.2));
+    border-color: rgba(129, 140, 248, 0.5);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+        0 10px 30px rgba(129, 140, 248, 0.2),
+        0 0 0 1px rgba(129, 140, 248, 0.3),
+        inset 0 0 20px rgba(129, 140, 248, 0.1);
+}
+
+.ctaButton svg {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ctaButton:hover svg {
+    transform: translate(4px, -4px);
+    /* Hướng mũi tên bay lên góc phải */
+}
+
+@media (max-width: 1024px) {
+    .container {
+        gap: 4rem;
+        padding: 0 2rem;
+    }
+
+    .title {
+        font-size: 2.75rem;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .section,
+    .section.reverse {
+        padding: 5rem 0;
+    }
+
+    .container,
+    .section.reverse .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .textSide {
+        max-width: 100%;
+    }
+
+    .techTags {
+        justify-content: center;
+    }
+
+    .title {
+        font-size: 2.25rem;
+    }
+
+    .imageWrapper {
+        max-width: 100%;
+    }
+
+    .ctaButton:hover {
+        transform: translateY(-2px);
+    }
+}

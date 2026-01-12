@@ -1,0 +1,112 @@
+.card {
+    /* We remove the border here because the neon effect handles it */
+    background: rgba(15, 23, 42, 0.6);
+    /* Enhanced transparency for glassmorphism */
+    padding: 2.25rem;
+    border-radius: 24px;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    backdrop-filter: blur(24px);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.08),
+        0 4px 12px rgba(0, 0, 0, 0.1),
+        0 8px 24px rgba(0, 0, 0, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Base state: subtle border */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 1.1rem;
+    /* slightly larger than card */
+    padding: 2px;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Hover state: Neon running border */
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.1),
+        0 8px 24px rgba(0, 0, 0, 0.12),
+        0 16px 48px rgba(0, 0, 0, 0.14),
+        0 0 0 1px rgba(129, 140, 248, 0.2),
+        0 0 60px rgba(129, 140, 248, 0.15),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* We'll use a specific class in the TSX for the neon effect to keep it flexible, 
+   but we can also bake it directly here if we want it always on or on hover. 
+   The user asked for "appearing" neon borders, possibly meaning always or on interaction.
+   Let's make it active on hover for a "modern" feel, or we can make it always active.
+   Let's do ALWAYS active but subtle, then brighter on hover? 
+   Or just apply the global .neon-border class from the parent component.
+   
+   Actually, let's put the logic here to keep component encapsulated.
+*/
+
+.cardWrapper {
+    position: relative;
+    border-radius: 24px;
+    /* layout fix */
+    height: 100%;
+    background: #000;
+    /* Backing for the glow */
+}
+
+.iconWrapper {
+    width: 3.25rem;
+    height: 3.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(88, 28, 135, 0.6), rgba(76, 29, 149, 0.6));
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #c084fc;
+    z-index: 2;
+    position: relative;
+    box-shadow:
+        0 2px 8px rgba(88, 28, 135, 0.3),
+        0 4px 16px rgba(76, 29, 149, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card:hover .iconWrapper {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:
+        0 4px 12px rgba(88, 28, 135, 0.4),
+        0 8px 24px rgba(76, 29, 149, 0.3),
+        0 0 0 1px rgba(192, 132, 252, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: white;
+    z-index: 2;
+    position: relative;
+}
+
+.description {
+    color: #94a3b8;
+    line-height: 1.6;
+    z-index: 2;
+    position: relative;
+}

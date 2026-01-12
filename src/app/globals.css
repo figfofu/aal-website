@@ -1,27 +1,25 @@
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --background: #050a14;
+  --foreground: #ffffff;
+  /* Gradient colors from "Intelligent AI" */
+  --gradient-start: #38bdf8;
+  /* Cyan */
+  --gradient-mid: #818cf8;
+  /* Purple */
+  --gradient-end: #c084fc;
+  /* Pink */
+  --primary: #38bdf8;
+  --secondary: #818cf8;
+  --accent: #c084fc;
+  --card-bg: rgba(10, 20, 40, 0.7);
+  --font-sans: 'Inter', sans-serif;
+  --font-tech: 'Space Grotesk', sans-serif;
 }
 
 * {
@@ -30,13 +28,108 @@ body {
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-tech);
+  letter-spacing: -0.02em;
+}
+
+/* Utilities */
+.tech-border {
+  position: relative;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(0, 10, 20, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.tech-text {
+  font-family: var(--font-tech);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Modern Shadow Utilities - 2026 Trend */
+.soft-shadow {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 4px 8px rgba(0, 0, 0, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.premium-shadow {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 16px 48px rgba(0, 0, 0, 0.14);
+}
+
+.glow-shadow {
+  box-shadow:
+    0 4px 16px rgba(129, 140, 248, 0.2),
+    0 8px 32px rgba(129, 140, 248, 0.15),
+    0 0 60px rgba(129, 140, 248, 0.1);
+}
+
+/* Neon Border with Gradient Animation - Updated */
+.neon-border {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: 40px;
+  z-index: 1;
+}
+
+.neon-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: conic-gradient(from var(--angle),
+      var(--gradient-start),
+      var(--gradient-mid),
+      var(--gradient-end),
+      var(--gradient-start));
+  border-radius: inherit;
+  animation: rotate 6s linear infinite;
+  opacity: 0.8;
+}
+
+.neon-border::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -2;
+  background: conic-gradient(from var(--angle),
+      var(--gradient-start),
+      var(--gradient-mid),
+      var(--gradient-end),
+      var(--gradient-start));
+  border-radius: inherit;
+  filter: blur(15px);
+  animation: rotate 6s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes rotate {
+  from {
+    --angle: 0deg;
+  }
+
+  to {
+    --angle: 360deg;
   }
 }

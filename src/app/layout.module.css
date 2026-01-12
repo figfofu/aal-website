@@ -1,0 +1,18 @@
+/* Page Wrapper to account for sidebar */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.mainContent {
+    flex: 1;
+    margin-left: 260px;
+    /* Width of sidebar */
+    position: relative;
+}
+
+@media (max-width: 1024px) {
+    .mainContent {
+        margin-left: 0;
+    }
+}

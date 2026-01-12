@@ -12,9 +12,10 @@ interface ProjectProps {
     tags: string[];
     imageSrc: string;
     index: number;
+    link?: string;
 }
 
-export default function ProjectSection({ id, title, description, tags, imageSrc, index }: ProjectProps) {
+export default function ProjectSection({ id, title, description, tags, imageSrc, index, link }: ProjectProps) {
     const isEven = index % 2 === 0;
 
     return (
@@ -40,9 +41,20 @@ export default function ProjectSection({ id, title, description, tags, imageSrc,
                     </div>
 
                     <div className={styles.ctaWrapper}>
-                        <button className={styles.ctaButton}>
-                            View Case Study <ArrowUpRight size={18} />
-                        </button>
+                        {link ? (
+                            <a
+                                href={link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.ctaButton}
+                            >
+                                View Case Study <ArrowUpRight size={18} />
+                            </a>
+                        ) : (
+                            <button className={styles.ctaButton}>
+                                View Case Study <ArrowUpRight size={18} />
+                            </button>
+                        )}
                     </div>
                 </motion.div>
 

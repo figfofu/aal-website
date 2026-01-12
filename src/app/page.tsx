@@ -22,11 +22,12 @@ export default function Home() {
       imageSrc: "/images/ai_chat.png"
     },
     {
-      id: "predictive-net",
-      title: "Global Vision Network",
-      description: "Distributed computer vision network for real-time surveillance and anomaly detection across thousand of nodes.",
-      tags: ["Computer Vision", "Edge Computing", "Go", "gRPC"],
-      imageSrc: "/images/predictive_analytics.png"
+      id: "chatbot-management-system",
+      title: "Chatbot Management System",
+      description: "A comprehensive platform for orchestrating AI automated conversations, managing knowledge bases, and analyzing interaction performance in real-time.",
+      tags: ["AI Orchestration", "NLP", "React", "Analytics", "Automation"],
+      imageSrc: "/images/chatbot_management.png",
+      link: "https://chatbot-dev.aiotsol.net/"
     }
   ];
 
